@@ -40,7 +40,7 @@ git clone https://github.com/jasonrohrer/OneLifeData7.git
 ```
 _这将依次获取`minorGems`、`OneLife`、`OneLifeData7`_
 
-## 开始编译客户端
+## 编译客户端
 ### 脚本编译
 我们可以用一个脚本方便地执行以下命令：
 1. 新建一个后缀为`.sh`的文件。
@@ -149,4 +149,18 @@ chmod +x RunToBuild
 ### 开始游戏
 ```shell
 ./OneLife.app
+```
+
+## 编译服务端
+### 脚本编译
+> [官方编译脚本](https://github.com/jasonrohrer/OneLife/blob/master/server/installYourOwnServer/serverPullAndBuildLinux.sh)  
+
+下载编译脚本后，放置于存放OneLife数据的文件夹。  
+```shell
+chmod +x serverPullAndBuildLinux.sh
+./serverPullAndBuildLinux.sh
+```
+等待编译完成，执行
+```shell
+./OneLifeSever
 ```

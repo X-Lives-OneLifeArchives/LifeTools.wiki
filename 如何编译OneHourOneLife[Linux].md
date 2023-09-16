@@ -13,7 +13,7 @@
 
 你也可以运行以下命令：  
 ```shell
-sudo apt update
+sudo apt-get update
 sudo apt-get install git
 sudo apt install build-essential
 sudo apt install imagemagick
@@ -30,10 +30,14 @@ sudo apt-get install libegl1-mesa-dev
 sudo apt-get install libglut-dev
 ```
 _上述某些附加包不是必须的，为了方便，我们可以都安装它们。_  
-或者  
+**或者**  
 ```shell
 sudo apt-get install git g++ imagemagick xclip libsdl1.2-dev libglu1-mesa-dev libgl1-mesa-dev
 ```
+> `sudo` 获取root权限  
+> `apt-get` 自动从网上的软件仓库中搜索、安装、升级、卸载软件或操作系统  
+>> `apt-get install` 安装软件包  
+>> `apt-get updata` 更新软件源  
 
 ### 获取OneLife文件
 新建一个空文件夹，在文件夹内打开终端，执行以下命令以获取OneLife文件：
@@ -42,14 +46,15 @@ git clone https://github.com/jasonrohrer/minorGems.git
 git clone https://github.com/jasonrohrer/OneLife.git
 git clone https://github.com/jasonrohrer/OneLifeData7.git	
 ```
-_这将依次获取`minorGems`、`OneLife`、`OneLifeData7`_
+> _这将依次获取`minorGems`、`OneLife`、`OneLifeData7`_  
+> `git` 得到
+>> `git clone` 克隆从远程仓库。
 
 ## 编译客户端
 ### 脚本编译
-我们可以用一个脚本方便地执行以下命令：
+我们可以用一个`shell`脚本方便地执行以下命令（当然你也可以直接在终端粘贴这些）：
 1. 新建一个后缀为`.sh`的文件。
 2. 粘贴以下命令至文件内。
-3. 将文件剪切至存放OneLife数据的文件夹内
 ```shell
 #!/bin/sh
 
@@ -134,22 +139,37 @@ echo
 echo
 echo "Done building v$latestVersion"
 ```
-3. 给予可执行权限。
+3. 将文件剪切至存放`OneLife`数据的文件夹内
+正确的目录及文件名称
+> OneLife  
+> minorGems  
+> OneLifeData7  
+> 文件名.sh  
+
+4. 给予可执行权限（chmod）。
 ```shell
 chmod +x 文件名.sh
 ```
-4. 执行文件。
+
+5. 执行文件（./）。
 ```shell
 ./文件名.sh
 ```
 _它将准备OneLife所有需要的链接和编译文件。_  
-5. 在同级目录下执行编译。
+
+6. 在同级目录下执行编译。
 ```shell
 chmod +x RunToBuild
 ./RunToBuild
 ```
-6. 等待，直至编译完成。
 
+7. 等待，直至编译完成。
+> 如果报错，
+> 请检查：
+>> 1. 软件包是否都安装。
+>> 2. `OneLife`数据文件是否下载
+>> 3. 是否位于正确的目录。
+>> 4. 是否是`jasonrohrer/...`的仓库文件
 ### 开始游戏
 ```shell
 ./OneLife.app
@@ -167,4 +187,13 @@ chmod +x serverPullAndBuildLinux.sh
 等待编译完成，执行
 ```shell
 ./OneLifeSever
+```
+
+## 编译OHOLeditor
+### 脚本编译
+```shell
+cd OneLife/gameSource
+./makeEditor.sh
+cp EditOneLife ../..
+cd ../..
 ```

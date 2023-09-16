@@ -30,6 +30,10 @@ sudo apt-get install libegl1-mesa-dev
 sudo apt-get install libglut-dev
 ```
 _上述某些附加包不是必须的，为了方便，我们可以都安装它们。_  
+或者  
+```shell
+sudo apt-get install git g++ imagemagick xclip libsdl1.2-dev libglu1-mesa-dev libgl1-mesa-dev
+```
 
 ### 获取OneLife文件
 新建一个空文件夹，在文件夹内打开终端，执行以下命令以获取OneLife文件：

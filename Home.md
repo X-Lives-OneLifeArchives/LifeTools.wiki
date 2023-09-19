@@ -2,5 +2,5 @@
 在`OHOL wiki`你能花一些时间学到很酷的东西。
 
 # 语言
-* [简体中文 - 此页](https://github.com/is52hertz/LifeTools/wiki)
+* [简体中文](https://github.com/is52hertz/LifeTools/wiki)
 * [繁体中文]()
